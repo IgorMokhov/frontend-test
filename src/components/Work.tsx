@@ -2,7 +2,7 @@
 
 import { motion } from "motion/react";
 import { ArrowUpRight } from "lucide-react";
-import { projectDetailsMap } from "./projectData";
+import { projectDetailsMap } from "../data/projectData";
 import { useMemo } from "react";
 import { getAnimationConfig } from "../utils/performance";
 

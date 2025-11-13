@@ -1,9 +1,9 @@
 "use client";
 
 import { ProjectDetailPage, ProjectDetail } from "@/src/components/pages/ProjectDetailPage";
-import { projectDetailsMap } from "@/src/components/projectData";
 import { useRouter, useParams } from "next/navigation";
 import { portfolioData } from "@/src/components/Portfolio";
+import { projectDetailsMap } from "@/src/data/projectData";
 
 export default function ProjectPage() {
   const router = useRouter();

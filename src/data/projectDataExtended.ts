@@ -1,4 +1,4 @@
-import { ProjectDetail } from "./pages/ProjectDetailPage";
+import { ProjectDetail } from "../components/pages/ProjectDetailPage";
 import { projectDetailsMap as baseProjects } from "./projectData";
 
 // Extended project details for all categories

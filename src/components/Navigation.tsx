@@ -1,50 +1,50 @@
-"use client";
+'use client';
 
-import { motion, AnimatePresence } from "motion/react";
-import { useState, useEffect, useMemo } from "react";
-import { ChevronDown, Send, Mail, Menu, X, Sun, Moon } from "lucide-react";
-import { useTheme } from "./ThemeProvider";
-import { throttle, getAnimationConfig } from "../utils/performance";
-import { TELEGRAM_URL, CONTACT_EMAIL } from "../utils/constants";
-import { Logo } from "./Logo";
-import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { motion, AnimatePresence } from 'motion/react';
+import { useState, useEffect, useMemo } from 'react';
+import { ChevronDown, Send, Mail, Menu, X, Sun, Moon } from 'lucide-react';
+import { useTheme } from '../providers/ThemeProvider';
+import { throttle, getAnimationConfig } from '../utils/performance';
+import { TELEGRAM_URL, CONTACT_EMAIL } from '../utils/constants';
+import { Logo } from './Logo';
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 
 const portfolioItems = [
   {
-    category: "Веб разработка",
+    category: 'Веб разработка',
     items: [
-      { label: "Лендинги", key: "landings" },
-      { label: "Корпоративные сайты", key: "corporate" },
-      { label: "Интернет-магазины", key: "ecommerce" },
-      { label: "Веб-приложения", key: "webapps" },
+      { label: 'Лендинги', key: 'landings' },
+      { label: 'Корпоративные сайты', key: 'corporate' },
+      { label: 'Интернет-магазины', key: 'ecommerce' },
+      { label: 'Веб-приложения', key: 'webapps' },
     ],
   },
   {
-    category: "Дизайн",
+    category: 'Дизайн',
     items: [
-      { label: "UI/UX дизайн", key: "uiux" },
-      { label: "Логотипы", key: "logos" },
-      { label: "Брендинг", key: "branding" },
-      { label: "Дизайн-системы", key: "designsystems" },
+      { label: 'UI/UX дизайн', key: 'uiux' },
+      { label: 'Логотипы', key: 'logos' },
+      { label: 'Брендинг', key: 'branding' },
+      { label: 'Дизайн-системы', key: 'designsystems' },
     ],
   },
   {
-    category: "AI-агенты",
+    category: 'AI-агенты',
     items: [
-      { label: "Чат-боты", key: "chatbots" },
-      { label: "Telegram боты", key: "telegrambots" },
-      { label: "Голосовые ассистенты", key: "voiceassistants" },
-      { label: "Автоматизация поддержки", key: "aisupport" },
+      { label: 'Чат-боты', key: 'chatbots' },
+      { label: 'Telegram боты', key: 'telegrambots' },
+      { label: 'Голосовые ассистенты', key: 'voiceassistants' },
+      { label: 'Автоматизация поддержки', key: 'aisupport' },
     ],
   },
   {
-    category: "Автоматизация",
+    category: 'Автоматизация',
     items: [
-      { label: "CRM системы", key: "crm" },
-      { label: "Email-маркетинг", key: "emailmarketing" },
-      { label: "Интеграции", key: "integrations" },
-      { label: "Аналитика", key: "analytics" },
+      { label: 'CRM системы', key: 'crm' },
+      { label: 'Email-маркетинг', key: 'emailmarketing' },
+      { label: 'Интеграции', key: 'integrations' },
+      { label: 'Аналитика', key: 'analytics' },
     ],
   },
 ];
@@ -63,9 +63,9 @@ export function Navigation() {
     const handleScroll = throttle(() => {
       setScrolled(window.scrollY > 50);
     }, 100);
-    
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
+
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
   useEffect(() => {
@@ -99,17 +99,14 @@ export function Navigation() {
       transition={{ duration: 0.5 }}
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
         scrolled
-          ? "bg-background/80 backdrop-blur-xl border-b border-border"
-          : "bg-transparent"
+          ? 'bg-background/80 backdrop-blur-xl border-b border-border'
+          : 'bg-transparent'
       }`}
     >
       <div className="max-w-7xl mx-auto px-6 lg:px-8">
         <div className="flex items-center justify-between h-16">
           <Link href="/">
-            <motion.div
-              whileHover={{ scale: 1.02 }}
-              className="cursor-pointer"
-            >
+            <motion.div whileHover={{ scale: 1.02 }} className="cursor-pointer">
               <Logo width={32} height={32} />
             </motion.div>
           </Link>
@@ -118,15 +115,15 @@ export function Navigation() {
             <Link
               href="/services"
               className={`text-muted-foreground hover:text-foreground transition-colors duration-300 relative ${
-                isActive("/services") ? "text-foreground" : ""
+                isActive('/services') ? 'text-foreground' : ''
               }`}
             >
               Услуги
-              {isActive("/services") && (
+              {isActive('/services') && (
                 <motion.div
                   layoutId="activeTab"
                   className="absolute -bottom-2 left-0 right-0 h-0.5 bg-accent"
-                  transition={{ type: "spring", stiffness: 380, damping: 30 }}
+                  transition={{ type: 'spring', stiffness: 380, damping: 30 }}
                 />
               )}
             </Link>
@@ -156,16 +153,16 @@ export function Navigation() {
               <Link
                 href="/portfolio"
                 className={`flex items-center gap-1 text-muted-foreground hover:text-foreground transition-colors duration-300 relative ${
-                  pathname?.startsWith("/portfolio") ? "text-foreground" : ""
+                  pathname?.startsWith('/portfolio') ? 'text-foreground' : ''
                 }`}
               >
                 Портфолио
                 <ChevronDown className="w-4 h-4" />
-                {pathname?.startsWith("/portfolio") && (
+                {pathname?.startsWith('/portfolio') && (
                   <motion.div
                     layoutId="activeTab"
                     className="absolute -bottom-2 left-0 right-0 h-0.5 bg-accent"
-                    transition={{ type: "spring", stiffness: 380, damping: 30 }}
+                    transition={{ type: 'spring', stiffness: 380, damping: 30 }}
                   />
                 )}
               </Link>
@@ -176,7 +173,7 @@ export function Navigation() {
                 animate={{
                   opacity: showPortfolio ? 1 : 0,
                   y: showPortfolio ? 0 : 10,
-                  pointerEvents: showPortfolio ? "auto" : "none",
+                  pointerEvents: showPortfolio ? 'auto' : 'none',
                 }}
                 transition={{ duration: 0.2 }}
                 onMouseEnter={() => setShowPortfolio(true)}
@@ -211,15 +208,15 @@ export function Navigation() {
             <Link
               href="/ai-consultant"
               className={`text-muted-foreground hover:text-foreground transition-colors duration-300 relative ${
-                isActive("/ai-consultant") ? "text-foreground" : ""
+                isActive('/ai-consultant') ? 'text-foreground' : ''
               }`}
             >
               AI-консультант
-              {isActive("/ai-consultant") && (
+              {isActive('/ai-consultant') && (
                 <motion.div
                   layoutId="activeTab"
                   className="absolute -bottom-2 left-0 right-0 h-0.5 bg-accent"
-                  transition={{ type: "spring", stiffness: 380, damping: 30 }}
+                  transition={{ type: 'spring', stiffness: 380, damping: 30 }}
                 />
               )}
             </Link>
@@ -227,15 +224,15 @@ export function Navigation() {
             <Link
               href="/faq"
               className={`text-muted-foreground hover:text-foreground transition-colors duration-300 relative ${
-                isActive("/faq") ? "text-foreground" : ""
+                isActive('/faq') ? 'text-foreground' : ''
               }`}
             >
               FAQ
-              {isActive("/faq") && (
+              {isActive('/faq') && (
                 <motion.div
                   layoutId="activeTab"
                   className="absolute -bottom-2 left-0 right-0 h-0.5 bg-accent"
-                  transition={{ type: "spring", stiffness: 380, damping: 30 }}
+                  transition={{ type: 'spring', stiffness: 380, damping: 30 }}
                 />
               )}
             </Link>
@@ -250,7 +247,7 @@ export function Navigation() {
               className="p-2 rounded-full border border-border bg-background/50 backdrop-blur-sm text-foreground hover:border-accent/50 transition-all duration-300"
               aria-label="Toggle theme"
             >
-              {theme === "dark" ? (
+              {theme === 'dark' ? (
                 <Sun className="w-5 h-5" />
               ) : (
                 <Moon className="w-5 h-5" />
@@ -268,7 +265,7 @@ export function Navigation() {
               <Send className="w-4 h-4" />
               Telegram
             </motion.a>
-            
+
             <motion.a
               href={`mailto:${CONTACT_EMAIL}`}
               whileHover={{ scale: 1.03 }}
@@ -286,7 +283,11 @@ export function Navigation() {
               className="lg:hidden p-2 text-foreground"
               aria-label="Toggle menu"
             >
-              {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+              {mobileMenuOpen ? (
+                <X className="w-6 h-6" />
+              ) : (
+                <Menu className="w-6 h-6" />
+              )}
             </motion.button>
           </div>
         </div>
@@ -297,21 +298,24 @@ export function Navigation() {
         {mobileMenuOpen && (
           <motion.div
             initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: "auto" }}
+            animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.3 }}
             className="md:hidden border-t border-border bg-background/95 backdrop-blur-xl"
-            style={{ maxHeight: "calc(100vh - 4rem)" }}
+            style={{ maxHeight: 'calc(100vh - 4rem)' }}
           >
-            <div className="max-w-7xl h-screen mx-auto px-6 py-6 space-y-4 overflow-y-auto" style={{ maxHeight: "calc(100vh - 4rem)" }}>
+            <div
+              className="max-w-7xl h-screen mx-auto px-6 py-6 space-y-4 overflow-y-auto"
+              style={{ maxHeight: 'calc(100vh - 4rem)' }}
+            >
               {/* Services */}
               <Link
                 href="/services"
                 onClick={handleNavigate}
                 className={`block w-full text-left py-3 px-4 rounded-xl transition-colors ${
-                  isActive("/services")
-                    ? "bg-accent/10 text-accent"
-                    : "text-muted-foreground hover:bg-secondary/50 hover:text-foreground"
+                  isActive('/services')
+                    ? 'bg-accent/10 text-accent'
+                    : 'text-muted-foreground hover:bg-secondary/50 hover:text-foreground'
                 }`}
               >
                 Услуги
@@ -335,9 +339,9 @@ export function Navigation() {
                 <button
                   onClick={() => setMobilePortfolioOpen(!mobilePortfolioOpen)}
                   className={`flex items-center justify-between w-full py-3 px-4 rounded-xl transition-colors ${
-                    pathname?.startsWith("/portfolio")
-                      ? "bg-accent/10 text-accent"
-                      : "text-muted-foreground hover:bg-secondary/50 hover:text-foreground"
+                    pathname?.startsWith('/portfolio')
+                      ? 'bg-accent/10 text-accent'
+                      : 'text-muted-foreground hover:bg-secondary/50 hover:text-foreground'
                   }`}
                 >
                   <span>Портфолио</span>
@@ -348,12 +352,12 @@ export function Navigation() {
                     <ChevronDown className="w-5 h-5" />
                   </motion.div>
                 </button>
-                
+
                 <AnimatePresence>
                   {mobilePortfolioOpen && (
                     <motion.div
                       initial={{ height: 0, opacity: 0 }}
-                      animate={{ height: "auto", opacity: 1 }}
+                      animate={{ height: 'auto', opacity: 1 }}
                       exit={{ height: 0, opacity: 0 }}
                       transition={{ duration: 0.3 }}
                       className="overflow-hidden"
@@ -361,7 +365,9 @@ export function Navigation() {
                       <div className="ml-4 mt-2 space-y-2">
                         {portfolioItems.map((section) => (
                           <div key={section.category} className="space-y-1">
-                            <div className="text-foreground py-2 px-4">{section.category}</div>
+                            <div className="text-foreground py-2 px-4">
+                              {section.category}
+                            </div>
                             {section.items.map((item) => (
                               <Link
                                 key={item.key}
@@ -385,9 +391,9 @@ export function Navigation() {
                 href="/ai-consultant"
                 onClick={handleNavigate}
                 className={`block w-full text-left py-3 px-4 rounded-xl transition-colors ${
-                  isActive("/ai-consultant")
-                    ? "bg-accent/10 text-accent"
-                    : "text-muted-foreground hover:bg-secondary/50 hover:text-foreground"
+                  isActive('/ai-consultant')
+                    ? 'bg-accent/10 text-accent'
+                    : 'text-muted-foreground hover:bg-secondary/50 hover:text-foreground'
                 }`}
               >
                 AI-консультант
@@ -398,9 +404,9 @@ export function Navigation() {
                 href="/faq"
                 onClick={handleNavigate}
                 className={`block w-full text-left py-3 px-4 rounded-xl transition-colors ${
-                  isActive("/faq")
-                    ? "bg-accent/10 text-accent"
-                    : "text-muted-foreground hover:bg-secondary/50 hover:text-foreground"
+                  isActive('/faq')
+                    ? 'bg-accent/10 text-accent'
+                    : 'text-muted-foreground hover:bg-secondary/50 hover:text-foreground'
                 }`}
               >
                 FAQ
@@ -413,8 +419,10 @@ export function Navigation() {
               >
                 <span>Тема</span>
                 <div className="flex items-center gap-2">
-                  <span className="text-sm">{theme === "dark" ? "Темная" : "Светлая"}</span>
-                  {theme === "dark" ? (
+                  <span className="text-sm">
+                    {theme === 'dark' ? 'Темная' : 'Светлая'}
+                  </span>
+                  {theme === 'dark' ? (
                     <Sun className="w-5 h-5" />
                   ) : (
                     <Moon className="w-5 h-5" />
@@ -433,7 +441,7 @@ export function Navigation() {
                   <Send className="w-4 h-4" />
                   Telegram
                 </a>
-                
+
                 <a
                   href={`mailto:${CONTACT_EMAIL}`}
                   className="flex items-center justify-center gap-2 w-full px-5 py-3 border border-border bg-background/50 backdrop-blur-sm text-foreground rounded-xl transition-all duration-300"

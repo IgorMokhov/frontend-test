@@ -1,0 +1,5 @@
+- projectData и projectDataExtended перенесены в data
+- QueryProvider и ThemeProvider перенесены в providers
+- хуки вынесены в hooks
+- в layout вынесен AmbientBackground
+- утилиты находящееся в components перенесены в utils

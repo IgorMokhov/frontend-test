@@ -92,7 +92,7 @@ export function ProjectDetailPage({ project, onBack, onNavigate }: ProjectDetail
           <ImageWithFallback
             src={project.image}
             alt={project.title}
-            className="w-full h-[500px] object-cover"
+            className="w-full h-[500px] object-cover object-top p-3"
           />
         </motion.div>
 

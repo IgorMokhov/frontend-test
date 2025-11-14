@@ -73,7 +73,7 @@ export function ProjectDetailPage({ project, onBack, onNavigate }: ProjectDetail
             ))}
           </div>
 
-          <h1 style={{ fontSize: '3.5rem', lineHeight: '1.1', letterSpacing: '-0.02em' }} className="text-foreground mb-6">
+          <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl leading-tight tracking-tight text-foreground mb-4">
             {project.title}
           </h1>
           
@@ -92,7 +92,7 @@ export function ProjectDetailPage({ project, onBack, onNavigate }: ProjectDetail
           <ImageWithFallback
             src={project.image}
             alt={project.title}
-            className="w-full h-[500px] object-cover object-top p-3"
+            className="w-full h-full object-cover object-top pt-3 group-hover:scale-105 transition-transform duration-500"
           />
         </motion.div>
 

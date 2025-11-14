@@ -968,7 +968,8 @@ export function Portfolio({ category, onBack, onProjectClick }: PortfolioProps) 
             Вернуться назад
           </button>
 
-          <h1 style={{ fontSize: '3.5rem', lineHeight: '1.2', letterSpacing: '-0.02em' }} className="text-foreground mb-4">
+          <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl leading-tight tracking-tight text-foreground mb-4">
+          
             {data.title}
           </h1>
           <p className="text-muted-foreground max-w-2xl">

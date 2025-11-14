@@ -87,7 +87,7 @@ export function Work({ onProjectClick }: WorkProps) {
               transition={{ duration: animConfig.duration, delay: index * 0.1 }}
               whileHover={animConfig.shouldAnimate ? { y: -4 } : {}}
               onClick={() => onProjectClick?.(project.id)}
-              className="group p-8 rounded-2xl border border-border bg-background/50 backdrop-blur-sm hover:border-accent/50 transition-all duration-300 cursor-pointer"
+              className="group p-8 rounded-2xl border border-border bg-background/50 hover:border-accent/50  cursor-pointer transition-colors duration-300" 
               style={{ willChange: animConfig.shouldAnimate ? 'transform' : 'auto' }}
             >
               <div className="flex items-start justify-between mb-4">

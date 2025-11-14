@@ -109,7 +109,7 @@ export function AIConsultantPreview({ onNavigate }: AIConsultantPreviewProps) {
                         transition={{ duration: 0.4, delay: 0.6 + index * 0.1 }}
                         whileHover={{ x: 4, scale: 1.01, transition: { duration: 0.15 } }}
                         whileTap={{ scale: 0.99 }}
-                        className="flex items-center gap-3 w-full px-6 py-4 rounded-xl border border-border bg-secondary/30 text-muted-foreground hover:border-accent/50 hover:text-foreground hover:bg-secondary/50 transition-all duration-150 group cursor-pointer"
+                        className="flex items-center gap-3 w-full px-6 py-4 rounded-xl border border-border bg-secondary/30 text-muted-foreground hover:border-accent/50 hover:text-foreground hover:bg-secondary/50 transition-colors duration-150 group cursor-pointer"
                       >
                         <MessageCircle className="w-5 h-5 text-accent flex-shrink-0" />
                         <span className="flex-1 text-left text-base">{question}</span>
